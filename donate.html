@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donate</title>
+    <link rel="stylesheet" href="donate.css">
+<style>
+    .about-hero {
+    position: relative;
+    height: 60vh;
+    background: url("image2.jpg") center/cover no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+    body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f1f1f1;
+}
+
+.header {
+    text-align: center;
+    background: #0077cc;
+    color: white;
+    padding: 35px 0;
+}
+
+.donate-section {
+    width: 90%;
+    max-width: 600px;
+    margin: 40px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.donate-section h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #0077cc;
+}
+
+.donate-form {
+    display: flex;
+    flex-direction: column;
+}
+
+.donate-form label {
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+.donate-form input,
+.donate-form select {
+    padding: 10px;
+    margin-top: 5px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+button {
+    margin-top: 25px;
+    padding: 12px;
+    border: none;
+    background: #0077cc;
+    color: white;
+    font-size: 16px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #005fa3;
+}
+        .gpay-btn {
+            background: #4285F4;
+            color: white;
+            padding: 14px 22px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+        .gpay-btn:hover {
+            background: #3367D6;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f1f1;
+            text-align: center;
+            padding: 30px;
+        }
+        .qr-box {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            display: inline-block;
+        }
+        img {
+            width: 250px;
+            margin-top: 10px;
+        }
+        .upi-id {
+            font-size: 18px;
+            margin-top: 12px;
+            font-weight: bold;
+        }
+
+</style>
+</head>
+<body>
+
+<header class="header">
+    <h1>NJO Charity</h1>
+    <p>Your small help can create a big change</p>
+</header>
+
+<section class="donate-section">
+    <h2>Donate Now</h2>
+
+    <form class="donate-form">
+        <label>Full Name</label>
+        <input type="text" placeholder="Enter your full name" required>
+
+        <label>Email</label>
+        <input type="email" placeholder="Enter your email" required>
+
+        <label>Phone Number</label>
+        <input type="text" placeholder="Enter your phone number" required>
+
+        <label>Donation Amount (₹)</label>
+        <input type="number" placeholder="Enter amount" required>
+
+        <label>Select Cause</label>
+        <select required>
+            <option value="">Choose a cause</option>
+            <option>Education for Children</option>
+            <option>Food & Hunger</option>
+            <option>Medical & Health Support</option>
+            <option>Women Empowerment</option>
+            <option>Disaster Relief</option>
+        </select>
+
+        <button type="submit">Proceed to Donate</button>
+    </form>
+
+</section>
+<h2>Donate Using Google Pay</h2>
+
+<button class="gpay-btn" onclick="donateUPI()">Donate with Google Pay</button>
+
+<script>
+function donateUPI() {
+    
+    var upiID = "1234567BOB";  
+    var name = "NJO Charity";      
+    var amount = "100";           
+
+    var upiLink = `upi://pay?pa=${upiID}&pn=${name}&am=${amount}&cu=INR`;
+
+    window.location.href = upiLink;
+}
+</script>
+
+<h1>Donate to NJO Charity</h1>
+<p>Scan the QR Code using Google Pay / PhonePe / Paytm</p>
+
+<div class="qr-box">
+    <h3>UPI QR Code</h3>
+
+  <img id="qrImage" src="" alt="UPI QR Code">
+
+    <p class="upi-id">UPI ID: <span id="upiText"></span></p>
+</div>
+
+<script>
+ 
+ var upiID = "1234567BOB";  
+    var name  = "NJO Charity";
+    var amount = "";  
+
+  
+    var upiLink = `upi://pay?pa=${upiID}&pn=${name}&am=${amount}&cu=INR`;
+
+    
+    var qrURL = "https://chart.googleapis.com/chart?cht=qr&chs=300x300&chl=" + encodeURIComponent(upiLink);
+
+    
+    document.getElementById("qrImage").src = qrURL;
+    document.getElementById("upiText").innerText = upiID;
+</script>
+
+
+
+</body>
+</html>
+
+    
